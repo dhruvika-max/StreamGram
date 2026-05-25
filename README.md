@@ -1,97 +1,216 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📱 StreamGram — Live Video Streaming App
 
-# Getting Started
+A full-featured React Native live video streaming mobile app with an Instagram-inspired UI, dark theme, and immersive viewing experience.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## ✨ Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### 🏠 Home Feed
+- Instagram-style stories bar with gradient rings
+- Live users highlighted with pulsing LIVE indicators
+- Horizontal scrollable live stream cards
+- Photo/video post feed with like, comment, save actions
+- Double-tap to like with animation
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### 🔴 Watch Stream
+- Full-screen live stream viewer
+- Real-time animated comment feed (auto-scrolling)
+- Floating gift/reaction animations
+- Live viewer counter (simulated real-time updates)
+- Gift panel with emoji reactions
+- Follow streamer button
+- Double-tap to love
+- Chat input with send button
+- Show/hide chat toggle
 
-```sh
-# Using npm
+### 📡 Go Live
+- Camera preview with effects selection
+- Stream title & category setup
+- Front/back camera toggle
+- Mute toggle
+- Live timer & viewer count
+- Real-time stats panel (viewers, duration, gifts)
+- End stream with confirmation
+
+### 🔍 Explore
+- Full-text search across streams & creators
+- Category filter chips (Gaming, Music, Cooking, etc.)
+- Featured creators carousel
+- 2-column masonry-style stream grid
+- Live/VOD badges
+
+### 🔔 Notifications
+- Activity feed (likes, follows, comments, mentions, live alerts)
+- Unread badge count
+- Filter by type (All / Live Alerts)
+- Mark all as read
+- Follow back inline
+
+### 👤 Profile
+- Instagram-style profile layout
+- Followers/following/stream stats
+- Story highlights reel
+- Grid view of streams, posts & clips
+- Edit profile button
+- Live status indicator
+
+---
+
+## 🛠 Tech Stack
+
+| Package | Purpose |
+|---|---|
+| `react-native` 0.73 | Core framework |
+| `@react-navigation/native` | Navigation |
+| `@react-navigation/bottom-tabs` | Tab bar |
+| `@react-navigation/native-stack` | Stack screens |
+| `react-native-reanimated` | Smooth animations |
+| `react-native-gesture-handler` | Touch gestures |
+| `react-native-linear-gradient` | Instagram-style gradients |
+| `react-native-safe-area-context` | Safe area insets |
+| `react-native-vision-camera` | Camera (Go Live) |
+| `react-native-video` | Stream playback |
+| `react-native-fast-image` | Cached images |
+| `react-native-vector-icons` | Icons |
+| `socket.io-client` | Real-time chat/events |
+| `zustand` | State management |
+
+---
+
+## 🚀 Setup
+
+### 1. Prerequisites
+- Node.js 18+
+- React Native CLI (`npm install -g react-native-cli`)
+- Xcode (iOS) or Android Studio (Android)
+- CocoaPods (iOS): `brew install cocoapods`
+
+### 2. Install
+
+```bash
+cd LiveStreamApp
+npm install
+
+# iOS
+cd ios && pod install && cd ..
+
+# Android
+# No extra step needed
+```
+
+### 3. Run
+
+```bash
+# Start Metro
 npm start
 
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# iOS
 npm run ios
 
-# OR using Yarn
-yarn ios
+# Android
+npm run android
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 📁 Project Structure
 
-## Step 3: Modify your app
+```
+LiveStreamApp/
+├── App.tsx                     # Entry point
+├── src/
+│   ├── navigation/
+│   │   └── AppNavigator.tsx    # Tab + Stack navigator, custom tab bar
+│   ├── screens/
+│   │   ├── HomeScreen.tsx      # Feed, stories, live stream cards
+│   │   ├── ExploreScreen.tsx   # Search, categories, stream grid
+│   │   ├── GoLiveScreen.tsx    # Broadcast screen (setup + live)
+│   │   ├── WatchStreamScreen.tsx # Full-screen viewer + chat
+│   │   ├── NotificationsScreen.tsx
+│   │   └── ProfileScreen.tsx
+│   ├── components/             # Shared components (add here)
+│   ├── hooks/                  # Custom hooks (add here)
+│   └── utils/
+│       ├── theme.ts            # Colors, typography, spacing
+│       └── mockData.ts         # Types + sample data
+```
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🔌 Integrating Real Streaming
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Option A — Agora.io (Recommended)
+```bash
+npm install react-native-agora
+```
+Replace camera preview in `GoLiveScreen.tsx` with Agora RTC.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+### Option B — AWS IVS
+```bash
+npm install amazon-ivs-react-native-broadcast
+```
 
-## Congratulations! :tada:
+### Option C — Mux / Wowza
+Use `react-native-video` with an HLS/RTMP URL.
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## 💬 Real-time Chat
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Replace the simulated comment interval in `WatchStreamScreen.tsx`:
 
-# Troubleshooting
+```typescript
+// Connect to your socket.io server
+const socket = io('https://your-backend.com');
+socket.on('comment', (comment: Comment) => {
+  setComments(prev => [...prev, comment]);
+});
+socket.emit('comment', { text: commentText, userId: myUser.id });
+```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+---
 
-# Learn More
+## 🎨 Customization
 
-To learn more about React Native, take a look at the following resources:
+All design tokens are in `src/utils/theme.ts`:
+- **Colors** — change brand colors, gradients
+- **Typography** — font sizes, weights
+- **Spacing** — padding/margin scale
+- **BorderRadius** — corner radii
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+To use custom fonts, add them to the native layer and update `Typography` font family strings.
+
+---
+
+## 📱 Android Permissions (AndroidManifest.xml)
+
+```xml
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
+
+## 📱 iOS Permissions (Info.plist)
+
+```xml
+<key>NSCameraUsageDescription</key>
+<string>We need camera access to go live</string>
+<key>NSMicrophoneUsageDescription</key>
+<string>We need microphone access for your live stream</string>
+```
+
+---
+
+## 🗺 Roadmap
+
+- [ ] Agora / IVS real streaming integration
+- [ ] Socket.io live chat backend
+- [ ] Push notifications (Firebase)
+- [ ] Stream DVR / replay
+- [ ] Virtual gifting with in-app currency
+- [ ] Multi-stream picture-in-picture
+- [ ] Stream analytics dashboard
+- [ ] DM / messaging screen
+- [ ] Discover trending streams
